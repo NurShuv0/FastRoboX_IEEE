@@ -8,6 +8,7 @@ import {
 import { getSegment } from '../services/api';
 import { useSettings } from '../context/SettingsContext';
 import { Loader } from '../components/UI/index.jsx';
+import { REGISTRATION_CLOSED } from '../config/registration';
 
 const SEGMENT_ICONS = {
   'project-showcase': (
@@ -89,7 +90,7 @@ export default function SegmentDetails() {
   );
 
   const icon = SEGMENT_ICONS[seg.slug] || <Cpu size={36} />;
-  const bannerColor = SEGMENT_BANNER_COLORS[seg.slug] || 'rgba(34,197,94,0.12)';
+  const bannerColor = SEGMENT_BANNER_COLORS[seg.slug] || 'rgba(var(--primary-rgb),0.12)';
 
   return (
     <div style={{ minHeight: '100vh', paddingTop: 88, position: 'relative', zIndex: 1 }}>
@@ -178,7 +179,7 @@ export default function SegmentDetails() {
                 <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
                   <div style={{
                     width: 40, height: 40, borderRadius: 10,
-                    background: 'rgba(34,197,94,0.1)', border: '1px solid rgba(34,197,94,0.2)',
+                    background: 'rgba(var(--primary-rgb),0.1)', border: '1px solid rgba(var(--primary-rgb),0.2)',
                     display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--color-primary)',
                   }}>
                     <BookOpen size={20} />
@@ -206,8 +207,8 @@ export default function SegmentDetails() {
           {/* Register CTA */}
           <div className="glass-card" style={{
             padding: '1.5rem',
-            background: 'linear-gradient(135deg, rgba(34,197,94,0.08), rgba(163,230,53,0.04))',
-            borderColor: 'rgba(34,197,94,0.3)',
+            background: 'linear-gradient(135deg, rgba(var(--primary-rgb),0.08), rgba(var(--primary-rgb),0.02))',
+            borderColor: 'rgba(var(--primary-rgb),0.3)',
             textAlign: 'center',
           }}>
             <div style={{
@@ -219,17 +220,23 @@ export default function SegmentDetails() {
               {icon}
             </div>
             <h3 style={{ fontFamily: 'var(--font-heading)', fontSize: '1rem', marginBottom: '1rem', color: 'var(--text-primary)' }}>
-              Ready to Compete?
+              {REGISTRATION_CLOSED ? 'Registration Closed' : 'Ready to Compete?'}
             </h3>
-            <a
-              href={seg.google_form_url || 'https://forms.gle/TrhrrxYyuEXNjNd69'}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-primary"
-              style={{ width: '100%', justifyContent: 'center', marginBottom: 10, textDecoration: 'none' }}
-            >
-              <Zap size={16} /> Register via Google Form
-            </a>
+            {REGISTRATION_CLOSED ? (
+              <Link to="/notice" className="btn btn-outline" style={{ width: '100%', justifyContent: 'center', marginBottom: 10, textDecoration: 'none' }}>
+                View Latest Notices
+              </Link>
+            ) : (
+              <a
+                href={seg.google_form_url || 'https://forms.gle/TrhrrxYyuEXNjNd69'}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-primary"
+                style={{ width: '100%', justifyContent: 'center', marginBottom: 10, textDecoration: 'none' }}
+              >
+                <Zap size={16} /> Register via Google Form
+              </a>
+            )}
             <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', lineHeight: 1.6 }}>
               Entry fee: <strong style={{ color: 'var(--color-primary)' }}>৳{Math.round(seg.registration_fee).toLocaleString()}</strong>
               {seg.fee_note && <div style={{ marginTop: 4, fontSize: '0.72rem', color: 'var(--text-dim)', lineHeight: 1.5 }}>{seg.fee_note}</div>}
@@ -249,7 +256,7 @@ export default function SegmentDetails() {
             ].map(item => (
               <div key={item.label} style={{
                 display: 'flex', alignItems: 'flex-start', gap: 10,
-                padding: '10px 0', borderBottom: '1px solid rgba(34,197,94,0.06)',
+                padding: '10px 0', borderBottom: '1px solid rgba(var(--primary-rgb),0.06)',
               }}>
                 <span style={{ color: 'var(--color-primary)', flexShrink: 0, marginTop: 1 }}>{item.icon}</span>
                 <div>

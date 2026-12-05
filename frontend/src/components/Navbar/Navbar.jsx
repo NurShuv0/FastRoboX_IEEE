@@ -4,6 +4,7 @@ import { Sun, Moon, Menu, X, Volume2, VolumeX } from 'lucide-react';
 import { useTheme } from '../../context/ThemeContext';
 import { motion, AnimatePresence } from 'framer-motion';
 import RobotIcon from '../Common/RobotIcon';
+import { REGISTRATION_CLOSED } from '../../config/registration';
 
 const navLinks = [
   { label: 'Notice', to: '/notice' },
@@ -196,10 +197,10 @@ export default function Navbar() {
             <Link
               to="/register"
               id="nav-register-btn"
-              className="btn btn-primary btn-pill"
-              style={{ fontSize: '0.8rem', padding: '8px 22px', textTransform: 'uppercase', letterSpacing: '0.06em', fontWeight: 800 }}
+              className={REGISTRATION_CLOSED ? 'btn btn-pill nav-reg-closed' : 'btn btn-primary btn-pill'}
+              style={{ fontSize: '0.75rem', padding: '8px 18px', textTransform: 'uppercase', letterSpacing: '0.06em', fontWeight: 800 }}
             >
-              REGISTER
+              {REGISTRATION_CLOSED ? 'Registration Closed' : 'REGISTER'}
             </Link>
 
             {/* Audio Toggle */}
@@ -313,11 +314,11 @@ export default function Navbar() {
             ))}
             <Link
               to="/register"
-              className="btn btn-primary btn-pill"
+              className={REGISTRATION_CLOSED ? 'btn btn-pill nav-reg-closed' : 'btn btn-primary btn-pill'}
               style={{ marginTop: 12, justifyContent: 'center', textTransform: 'uppercase', fontWeight: 800 }}
               onClick={() => setMenuOpen(false)}
             >
-              REGISTER NOW
+              {REGISTRATION_CLOSED ? 'Registration Closed' : 'REGISTER NOW'}
             </Link>
           </motion.div>
         )}

@@ -7,6 +7,7 @@ import {
 } from 'lucide-react';
 import { SectionHeader, Loader } from '../components/UI/index.jsx';
 import { getSegments } from '../services/api';
+import { REGISTRATION_CLOSED } from '../config/registration';
 
 // ── Static detailed rules per segment slug ──────────────────────
 const SEGMENT_RULES = {
@@ -381,9 +382,15 @@ export default function Rulebook() {
               ))}
 
               <div style={{ borderTop: '1px solid var(--border-color)', marginTop: '1rem', paddingTop: '1rem' }}>
-                <Link to="/register" className="btn btn-primary" style={{ width: '100%', justifyContent: 'center', fontSize: '0.8rem' }}>
-                  <Zap size={14} /> Register Now
-                </Link>
+                {REGISTRATION_CLOSED ? (
+                  <span className="btn btn-disabled" aria-disabled="true" style={{ width: '100%', fontSize: '0.8rem' }}>
+                    Registration Closed
+                  </span>
+                ) : (
+                  <Link to="/register" className="btn btn-primary" style={{ width: '100%', justifyContent: 'center', fontSize: '0.8rem' }}>
+                    <Zap size={14} /> Register Now
+                  </Link>
+                )}
               </div>
             </div>
 
@@ -396,7 +403,7 @@ export default function Rulebook() {
                 transition={{ duration: 0.25 }}
               >
                 {/* Header card */}
-                <div className="glass-card" style={{ padding: '2rem', marginBottom: '1.5rem', borderColor: 'rgba(34,197,94,0.2)' }}>
+                <div className="glass-card" style={{ padding: '2rem', marginBottom: '1.5rem', borderColor: 'rgba(var(--primary-rgb),0.2)' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: 16, marginBottom: activeSeg.rulebook_path ? '1.5rem' : 0 }}>
                     <div>
                       <div style={{ fontSize: '0.72rem', color: 'var(--color-primary)', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: 6 }}>
@@ -418,16 +425,16 @@ export default function Rulebook() {
                       display: 'flex', alignItems: 'center', justifyContent: 'space-between',
                       gap: 16, flexWrap: 'wrap',
                       padding: '16px 20px',
-                      background: 'rgba(34,197,94,0.06)',
-                      border: '1px solid rgba(34,197,94,0.2)',
+                      background: 'rgba(var(--primary-rgb),0.06)',
+                      border: '1px solid rgba(var(--primary-rgb),0.2)',
                       borderRadius: 12,
                       marginTop: activeSeg.rulebook_path ? '1.5rem' : 0,
                     }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
                         <div style={{
                           width: 44, height: 44, borderRadius: 11,
-                          background: 'rgba(34,197,94,0.12)',
-                          border: '1px solid rgba(34,197,94,0.25)',
+                          background: 'rgba(var(--primary-rgb),0.12)',
+                          border: '1px solid rgba(var(--primary-rgb),0.25)',
                           display: 'flex', alignItems: 'center', justifyContent: 'center',
                           color: 'var(--color-primary)', flexShrink: 0,
                         }}>

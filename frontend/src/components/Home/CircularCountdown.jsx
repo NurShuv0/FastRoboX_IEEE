@@ -55,43 +55,8 @@ export default function CircularCountdown({
     return () => clearInterval(intervalId);
   }, [calculateTimeRemaining]);
 
-  // Zero-state view when countdown reaches zero
-  if (time.isComplete) {
-    return (
-      <div
-        className="glass-card"
-        style={{
-          maxWidth: 540,
-          margin: '0 auto 2.25rem',
-          padding: '20px 24px',
-          background: isDark
-            ? 'linear-gradient(135deg, rgba(220, 38, 38, 0.15) 0%, rgba(15, 23, 42, 0.9) 100%)'
-            : 'linear-gradient(135deg, rgba(254, 242, 242, 0.95) 0%, #ffffff 100%)',
-          border: '1.5px solid rgba(220, 38, 38, 0.4)',
-          borderRadius: 24,
-          textAlign: 'center',
-          boxShadow: '0 10px 30px rgba(220, 38, 38, 0.2)',
-        }}
-      >
-        <div style={{ display: 'inline-flex', alignItems: 'center', gap: 10, marginBottom: 8 }}>
-          <span className="animate-blink" style={{ width: 10, height: 10, borderRadius: '50%', background: '#dc2626' }} />
-          <span style={{
-            fontFamily: 'var(--font-heading)',
-            fontSize: '1.15rem',
-            fontWeight: 900,
-            color: isDark ? '#ffffff' : '#b91c1c',
-            letterSpacing: '0.04em',
-            textTransform: 'uppercase',
-          }}>
-            🚩 The Competition Has Started!
-          </span>
-        </div>
-        <p style={{ margin: 0, fontSize: '0.85rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>
-          FastRoboX 1.0 is officially underway at Bangladesh University of Business and Technology (BUBT).
-        </p>
-      </div>
-    );
-  }
+  // Nothing to show once the countdown has finished
+  if (time.isComplete) return null;
 
   // Circular progress calculations
   // Radius: 42 -> Circumference = 2 * PI * 42 = ~263.89

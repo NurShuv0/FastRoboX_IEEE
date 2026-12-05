@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { AlertCircle, Zap, BookOpen, ExternalLink, ChevronRight } from 'lucide-react';
 import { getSegments } from '../services/api';
 import { SectionHeader, Loader } from '../components/UI/index.jsx';
+import { REGISTRATION_CLOSED } from '../config/registration';
 
 const GOOGLE_FORM_FALLBACKS = {
   'lfr': 'https://forms.gle/TrhrrxYyuEXNjNd69',
@@ -40,7 +41,7 @@ export default function Segments() {
         <SectionHeader
           tag="Competition Segments"
           title="Five Ways to Compete"
-          subtitle="FASTROBOX 1.0 features five unique competitions open to students across Bangladesh. Select a category to explore rules, eligibility, and register via official Google Forms."
+          subtitle="FASTROBOX 1.0 features five unique competitions open to students across Bangladesh. Select a category to explore rules, eligibility, and judging criteria."
         />
 
         {loading ? (
@@ -53,7 +54,7 @@ export default function Segments() {
         ) : (
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '1.5rem' }}>
             {segments.map((seg, i) => {
-              const bgColor = SEGMENT_COLORS[seg.slug] || 'rgba(34,197,94,0.12)';
+              const bgColor = SEGMENT_COLORS[seg.slug] || 'rgba(var(--primary-rgb),0.12)';
               const isTBA = seg.prize_pool === 'To Be Announced';
               const formUrl = seg.google_form_url || GOOGLE_FORM_FALLBACKS[seg.slug];
 
@@ -63,7 +64,7 @@ export default function Segments() {
                   initial={{ opacity: 0, y: 30 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.4, delay: i * 0.07 }}
-                  whileHover={{ y: -6, boxShadow: '0 0 40px rgba(34,197,94,0.18)' }}
+                  whileHover={{ y: -6, boxShadow: '0 0 40px rgba(220,38,38,0.18)' }}
                   className="glass-card segment-card"
                   style={{ overflow: 'hidden', display: 'flex', flexDirection: 'column', cursor: 'default' }}
                 >
@@ -85,7 +86,7 @@ export default function Segments() {
                     <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to bottom, rgba(0,0,0,0.05) 0%, rgba(5,15,8,0.7) 100%)' }} />
                     <div style={{
                       position: 'absolute', top: 10, right: 10, zIndex: 1,
-                      background: 'rgba(34,197,94,0.15)', border: '1px solid rgba(34,197,94,0.35)',
+                      background: 'rgba(var(--primary-rgb),0.15)', border: '1px solid rgba(var(--primary-rgb),0.35)',
                       borderRadius: 6, padding: '3px 10px', fontSize: '0.68rem', fontWeight: 700,
                       color: 'var(--color-primary)', textTransform: 'uppercase', letterSpacing: '0.05em',
                       backdropFilter: 'blur(6px)',
@@ -111,13 +112,13 @@ export default function Segments() {
 
                     {/* Specs */}
                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, marginBottom: '1.25rem' }}>
-                      <div style={{ padding: '10px 12px', background: 'rgba(34,197,94,0.06)', borderRadius: 9, border: '1px solid rgba(34,197,94,0.12)' }}>
+                      <div style={{ padding: '10px 12px', background: 'rgba(var(--primary-rgb),0.06)', borderRadius: 9, border: '1px solid rgba(var(--primary-rgb),0.12)' }}>
                         <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: 3 }}>Team Size</div>
                         <div style={{ fontFamily: 'var(--font-heading)', fontSize: '0.9rem', fontWeight: 700, color: 'var(--text-primary)' }}>
                           {seg.min_team_size === seg.max_team_size ? `${seg.min_team_size}` : `${seg.min_team_size}–${seg.max_team_size}`} members
                         </div>
                       </div>
-                      <div style={{ padding: '10px 12px', background: 'rgba(34,197,94,0.06)', borderRadius: 9, border: '1px solid rgba(34,197,94,0.12)' }}>
+                      <div style={{ padding: '10px 12px', background: 'rgba(var(--primary-rgb),0.06)', borderRadius: 9, border: '1px solid rgba(var(--primary-rgb),0.12)' }}>
                         <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: 3 }}>Entry Fee</div>
                         <div style={{ fontFamily: 'var(--font-heading)', fontSize: '0.9rem', fontWeight: 700, color: 'var(--color-primary)' }}>
                           ৳{Math.round(seg.registration_fee).toLocaleString()}
@@ -132,7 +133,7 @@ export default function Segments() {
                     </div>
 
                     {seg.fee_note && (
-                      <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', marginBottom: '1rem', padding: '6px 10px', background: 'rgba(34,197,94,0.04)', borderRadius: 7, border: '1px solid rgba(34,197,94,0.1)' }}>
+                      <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', marginBottom: '1rem', padding: '6px 10px', background: 'rgba(var(--primary-rgb),0.04)', borderRadius: 7, border: '1px solid rgba(var(--primary-rgb),0.1)' }}>
                         ℹ {seg.fee_note}
                       </div>
                     )}
@@ -142,15 +143,21 @@ export default function Segments() {
                       <Link to="/rulebook" state={{ segmentId: seg.id }} className="btn btn-outline btn-sm" style={{ flex: 1, justifyContent: 'center', fontSize: '0.8rem' }}>
                         <BookOpen size={14} /> Details
                       </Link>
-                      <a
-                        href={formUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="btn btn-primary btn-sm"
-                        style={{ flex: 1, justifyContent: 'center', fontSize: '0.8rem', textDecoration: 'none' }}
-                      >
-                        <ExternalLink size={14} /> Register
-                      </a>
+                      {REGISTRATION_CLOSED ? (
+                        <span className="btn btn-sm btn-disabled" aria-disabled="true" style={{ flex: 1, fontSize: '0.8rem' }}>
+                          Registration Closed
+                        </span>
+                      ) : (
+                        <a
+                          href={formUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="btn btn-primary btn-sm"
+                          style={{ flex: 1, justifyContent: 'center', fontSize: '0.8rem', textDecoration: 'none' }}
+                        >
+                          <ExternalLink size={14} /> Register
+                        </a>
+                      )}
                     </div>
                   </div>
                 </motion.div>
@@ -167,7 +174,7 @@ export default function Segments() {
             viewport={{ once: true }}
             style={{ textAlign: 'center', marginTop: '3rem' }}
           >
-            <div className="glass-card" style={{ display: 'inline-block', padding: '1.5rem 3rem', borderColor: 'rgba(34,197,94,0.2)' }}>
+            <div className="glass-card" style={{ display: 'inline-block', padding: '1.5rem 3rem', borderColor: 'rgba(var(--primary-rgb),0.2)' }}>
               <p style={{ color: 'var(--text-muted)', marginBottom: '1rem', fontSize: '0.95rem' }}>
                 Want the full technical rules for each competition?
               </p>
@@ -175,9 +182,11 @@ export default function Segments() {
                 <Link to="/rulebook" className="btn btn-primary">
                   <BookOpen size={16} /> Official Rulebook
                 </Link>
-                <Link to="/register" className="btn btn-outline">
-                  View All Form Links <ChevronRight size={16} />
-                </Link>
+                {!REGISTRATION_CLOSED && (
+                  <Link to="/register" className="btn btn-outline">
+                    View All Form Links <ChevronRight size={16} />
+                  </Link>
+                )}
               </div>
             </div>
           </motion.div>

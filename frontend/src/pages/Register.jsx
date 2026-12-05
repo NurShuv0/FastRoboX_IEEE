@@ -9,6 +9,7 @@ import {
 import { getSegments } from '../services/api';
 import { useSettings } from '../context/SettingsContext';
 import { Loader } from '../components/UI/index.jsx';
+import { REGISTRATION_CLOSED } from '../config/registration';
 
 const SEGMENT_ICONS = {
   'lfr': <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" width="28" height="28"><rect x="2" y="14" width="6" height="4" rx="1"/><rect x="16" y="14" width="6" height="4" rx="1"/><path d="M8 16h8M5 14V10a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v4"/><path d="M9 8V6M15 8V6"/></svg>,
@@ -41,7 +42,7 @@ export default function Register() {
   const deadline = getSetting('registration_deadline', '2026-10-20');
 
   const isRegistrationClosed = () => {
-    if (regIsOpen === '0') return true;
+    if (REGISTRATION_CLOSED || regIsOpen === '0') return true;
     try {
       const d = new Date(deadline + 'T23:59:59+06:00');
       return Date.now() > d.getTime();
@@ -50,11 +51,12 @@ export default function Register() {
   const closed = isRegistrationClosed();
 
   useEffect(() => {
+    if (closed) { setLoading(false); return; }
     getSegments()
       .then(r => setSegments(r.data.data || []))
       .catch(() => {})
       .finally(() => setLoading(false));
-  }, []);
+  }, [closed]);
 
   const selectedSegment = segments.find(s => String(s.id) === String(selectedSegmentId));
 
@@ -64,25 +66,31 @@ export default function Register() {
     }
   };
 
-  if (loading) return <div style={{ paddingTop: 88 }}><Loader text="Loading competition forms..." fullPage /></div>;
-
   if (closed) {
     return (
-      <div style={{ minHeight: '80vh', paddingTop: 88, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '100px 24px' }}>
-        <div className="glass-card" style={{ maxWidth: 480, width: '100%', padding: '2.5rem', textAlign: 'center' }}>
-          <div style={{ width: 60, height: 60, borderRadius: '50%', background: 'rgba(239,68,68,0.1)', border: '1px solid rgba(239,68,68,0.3)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1.5rem' }}>
-            <Lock size={28} style={{ color: '#f87171' }} />
+      <div style={{ minHeight: '80vh', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '120px 24px 80px' }}>
+        <div className="glass-card" style={{ maxWidth: 520, width: '100%', padding: '2.75rem 2.25rem', textAlign: 'center' }}>
+          <div style={{ width: 64, height: 64, borderRadius: '50%', background: 'rgba(var(--primary-rgb), 0.1)', border: '1px solid rgba(var(--primary-rgb), 0.3)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1.5rem' }}>
+            <Lock size={28} style={{ color: 'var(--color-primary)' }} />
           </div>
-          <h1 style={{ fontFamily: 'var(--font-heading)', fontSize: '1.4rem', fontWeight: 800, color: 'var(--text-primary)', marginBottom: 10 }}>Registration Closed</h1>
-          <p style={{ color: 'var(--text-muted)', lineHeight: 1.75, marginBottom: '1.5rem' }}>The registration deadline for FASTROBOX 1.0 has passed. We are no longer accepting new registrations.</p>
+          <span className="tag tag-red">Registration Closed</span>
+          <h1 style={{ fontFamily: 'var(--font-heading)', fontSize: '1.6rem', fontWeight: 800, color: 'var(--text-primary)', margin: '14px 0 10px' }}>
+            Thank you for the overwhelming response!
+          </h1>
+          <p style={{ color: 'var(--text-muted)', lineHeight: 1.75, marginBottom: '1.75rem' }}>
+            Registration for FASTROBOX 1.0 is now closed and we are no longer accepting new teams.
+            Registered teams should keep an eye on the official notice board for schedules and updates.
+          </p>
           <div style={{ display: 'flex', gap: 10, justifyContent: 'center', flexWrap: 'wrap' }}>
-            <Link to="/notice" className="btn btn-outline btn-sm">View Official Notices</Link>
-            <Link to="/contact" className="btn btn-primary btn-sm">Contact Organizers</Link>
+            <Link to="/notice" className="btn btn-primary btn-sm">View Official Notices</Link>
+            <Link to="/contact" className="btn btn-outline btn-sm">Contact Organizers</Link>
           </div>
         </div>
       </div>
     );
   }
+
+  if (loading) return <div style={{ paddingTop: 88 }}><Loader text="Loading competition forms..." fullPage /></div>;
 
   return (
     <div style={{ minHeight: '100vh', paddingTop: 88, padding: '60px 24px 80px', position: 'relative', zIndex: 1 }}>
@@ -93,7 +101,7 @@ export default function Register() {
           <div style={{
             display: 'inline-flex', alignItems: 'center', gap: 6,
             padding: '6px 14px', borderRadius: 20,
-            background: 'rgba(34,197,94,0.1)', border: '1px solid rgba(34,197,94,0.25)',
+            background: 'rgba(var(--primary-rgb),0.1)', border: '1px solid rgba(var(--primary-rgb),0.25)',
             fontSize: '0.75rem', fontWeight: 700, color: 'var(--color-primary)', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: 12
           }}>
             <Sparkles size={14} /> Official Registration Portal
@@ -116,8 +124,8 @@ export default function Register() {
               padding: '1.75rem',
               marginBottom: '2rem',
               borderColor: 'var(--color-primary)',
-              background: 'linear-gradient(135deg, rgba(34,197,94,0.12) 0%, rgba(10,20,10,0.85) 100%)',
-              boxShadow: '0 0 40px rgba(34,197,94,0.18)',
+              background: 'linear-gradient(135deg, rgba(var(--primary-rgb),0.12) 0%, var(--bg-card) 100%)',
+              boxShadow: '0 0 40px rgba(var(--primary-rgb),0.18)',
               display: 'flex',
               alignItems: 'center',
               justify: 'space-between',
@@ -144,7 +152,7 @@ export default function Register() {
               style={{
                 padding: '0.85rem 1.75rem',
                 fontSize: '0.95rem',
-                boxShadow: '0 0 20px rgba(34,197,94,0.4)',
+                boxShadow: '0 0 20px rgba(var(--primary-rgb),0.4)',
                 cursor: 'pointer',
               }}
             >
@@ -162,7 +170,7 @@ export default function Register() {
             return (
               <motion.div
                 key={seg.id}
-                whileHover={{ y: -5, boxShadow: '0 0 30px rgba(34,197,94,0.2)' }}
+                whileHover={{ y: -5, boxShadow: '0 0 30px rgba(220,38,38,0.2)' }}
                 onClick={() => {
                   setSelectedSegmentId(String(seg.id));
                   handleOpenGoogleForm(formUrl);
@@ -172,7 +180,7 @@ export default function Register() {
                   padding: '1.5rem',
                   borderRadius: 16,
                   border: `2px solid ${isSelected ? 'var(--color-primary)' : 'var(--border-color)'}`,
-                  background: isSelected ? 'rgba(34,197,94,0.09)' : 'var(--bg-card)',
+                  background: isSelected ? 'rgba(var(--primary-rgb),0.09)' : 'var(--bg-card)',
                   cursor: 'pointer',
                   transition: 'all 0.25s ease',
                   display: 'flex',
@@ -186,8 +194,8 @@ export default function Register() {
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 14 }}>
                     <div style={{
                       width: 52, height: 52, borderRadius: 14,
-                      background: isSelected ? 'rgba(34,197,94,0.2)' : 'rgba(34,197,94,0.08)',
-                      border: '1px solid rgba(34,197,94,0.25)',
+                      background: isSelected ? 'rgba(var(--primary-rgb),0.2)' : 'rgba(var(--primary-rgb),0.08)',
+                      border: '1px solid rgba(var(--primary-rgb),0.25)',
                       display: 'flex', alignItems: 'center', justifyContent: 'center',
                       color: 'var(--color-primary)',
                     }}>
@@ -195,7 +203,7 @@ export default function Register() {
                     </div>
                     <span style={{
                       fontSize: '0.7rem', fontWeight: 700, padding: '4px 10px', borderRadius: 20,
-                      background: 'rgba(34,197,94,0.12)', border: '1px solid rgba(34,197,94,0.25)',
+                      background: 'rgba(var(--primary-rgb),0.12)', border: '1px solid rgba(var(--primary-rgb),0.25)',
                       color: 'var(--color-primary)', textTransform: 'uppercase', letterSpacing: '0.05em'
                     }}>
                       Official Form
@@ -213,8 +221,8 @@ export default function Register() {
 
                 <div>
                   <div style={{
-                    padding: '10px 12px', background: 'rgba(34,197,94,0.04)',
-                    borderRadius: 10, border: '1px solid rgba(34,197,94,0.1)',
+                    padding: '10px 12px', background: 'rgba(var(--primary-rgb),0.04)',
+                    borderRadius: 10, border: '1px solid rgba(var(--primary-rgb),0.1)',
                     marginBottom: '1.25rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center'
                   }}>
                     <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>Entry Fee:</span>

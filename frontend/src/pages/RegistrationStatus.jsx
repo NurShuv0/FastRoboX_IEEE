@@ -136,7 +136,7 @@ export default function RegistrationStatus() {
                 marginTop: '1rem', padding: '0.75rem 1rem',
                 background: 'rgba(34,197,94,0.08)',
                 border: '1px solid rgba(34,197,94,0.2)', borderRadius: 8,
-                fontSize: '0.82rem', color: 'var(--color-primary)',
+                fontSize: '0.82rem', color: '#16a34a',
               }}>
                 🎉 Congratulations! Your registration is approved. Watch your email for event details.
               </div>

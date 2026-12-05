@@ -47,7 +47,7 @@ export default function Timeline() {
         <SectionHeader
           tag="Event Schedule"
           title="FASTROBOX 1.0 Timeline"
-          subtitle="Key dates and milestones. Registration opens 7 September 2026 and closes 20 October 2026. The event is on 13–14 November 2026 at BUBT."
+          subtitle="Key dates and milestones. Registration (7 September – 20 October 2026) is now closed. The event is on 13–14 November 2026 at BUBT."
         />
 
         {loading ? (
@@ -65,7 +65,7 @@ export default function Timeline() {
               position: 'absolute',
               left: 18, top: 20, bottom: 0,
               width: 2,
-              background: 'linear-gradient(to bottom, var(--color-primary), rgba(34,197,94,0.05))',
+              background: 'linear-gradient(to bottom, var(--color-primary), rgba(var(--primary-rgb),0.05))',
             }} />
 
             {events.map((event, i) => {
@@ -90,7 +90,7 @@ export default function Timeline() {
                     borderRadius: '50%',
                     background: isCompleted ? 'var(--color-primary)' : isActive ? 'var(--color-primary)' : 'var(--bg-card)',
                     border: `2px solid ${isCompleted || isActive ? 'var(--color-primary)' : 'var(--border-color)'}`,
-                    boxShadow: isActive ? '0 0 14px rgba(34,197,94,0.55)' : 'none',
+                    boxShadow: isActive ? '0 0 14px rgba(var(--primary-rgb),0.55)' : 'none',
                     display: 'flex', alignItems: 'center', justifyContent: 'center',
                     zIndex: 1,
                     transition: 'all 0.3s',
@@ -120,8 +120,8 @@ export default function Timeline() {
                       <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                         <div style={{
                           width: 32, height: 32, borderRadius: 9,
-                          background: isActive ? 'rgba(34,197,94,0.15)' : 'rgba(34,197,94,0.07)',
-                          border: '1px solid rgba(34,197,94,0.2)',
+                          background: isActive ? 'rgba(var(--primary-rgb),0.15)' : 'rgba(var(--primary-rgb),0.07)',
+                          border: '1px solid rgba(var(--primary-rgb),0.2)',
                           display: 'flex', alignItems: 'center', justifyContent: 'center',
                           color: 'var(--color-primary)', flexShrink: 0,
                         }}>

@@ -83,8 +83,8 @@ export default function NoticeDetails() {
             <div style={{
               marginTop: '2rem',
               padding: '1rem 1.25rem',
-              background: 'rgba(34,197,94,0.05)',
-              border: '1px solid rgba(34,197,94,0.2)',
+              background: 'rgba(var(--primary-rgb),0.05)',
+              border: '1px solid rgba(var(--primary-rgb),0.2)',
               borderRadius: 12,
               display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap',
             }}>

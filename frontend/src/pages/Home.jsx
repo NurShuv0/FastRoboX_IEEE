@@ -13,6 +13,7 @@ import { useTheme } from '../context/ThemeContext';
 import { SectionHeader, Loader, EmptyState } from '../components/UI/index.jsx';
 import CircularCountdown from '../components/Home/CircularCountdown';
 import CompetitionSchedule from '../components/Home/CompetitionSchedule';
+import { REGISTRATION_CLOSED } from '../config/registration';
 
 // Segment theme color mapping matching NRF26
 const getSegmentColor = (name = '') => {
@@ -121,28 +122,50 @@ function SegmentCard({ seg, index }) {
         </div>
 
         {/* Full Width Clean Action Button */}
-        <a
-          href={formUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="btn btn-pill"
-          style={{
-            width: '100%',
-            justify: 'center',
-            fontSize: '0.82rem',
-            fontWeight: 800,
-            background: theme.bg,
-            color: '#ffffff',
-            boxShadow: `0 4px 18px ${theme.tagBg}`,
-            textTransform: 'uppercase',
-            letterSpacing: '0.06em',
-            padding: '10px 20px',
-            marginTop: 'auto',
-            textDecoration: 'none',
-          }}
-        >
-          REGISTER NOW <ExternalLink size={14} style={{ marginLeft: 6 }} />
-        </a>
+        {REGISTRATION_CLOSED ? (
+          <Link
+            to="/rulebook"
+            state={{ segmentId: seg.id }}
+            className="btn btn-pill"
+            style={{
+              width: '100%',
+              fontSize: '0.82rem',
+              fontWeight: 800,
+              background: 'transparent',
+              color: theme.text,
+              border: `1px solid ${theme.border}`,
+              textTransform: 'uppercase',
+              letterSpacing: '0.06em',
+              padding: '10px 20px',
+              marginTop: 'auto',
+              textDecoration: 'none',
+            }}
+          >
+            VIEW RULES &amp; DETAILS <ChevronRight size={14} style={{ marginLeft: 4 }} />
+          </Link>
+        ) : (
+          <a
+            href={formUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-pill"
+            style={{
+              width: '100%',
+              fontSize: '0.82rem',
+              fontWeight: 800,
+              background: theme.bg,
+              color: '#ffffff',
+              boxShadow: `0 4px 18px ${theme.tagBg}`,
+              textTransform: 'uppercase',
+              letterSpacing: '0.06em',
+              padding: '10px 20px',
+              marginTop: 'auto',
+              textDecoration: 'none',
+            }}
+          >
+            REGISTER NOW <ExternalLink size={14} style={{ marginLeft: 6 }} />
+          </a>
+        )}
       </div>
     </motion.div>
   );
@@ -496,7 +519,7 @@ export default function Home() {
           <div className="marquee-container">
             <div className="marquee-track" style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', fontWeight: 600 }}>
               <span style={{ paddingRight: 40 }}>
-                🏆 <strong>REGISTRATION OPEN:</strong> FastRoboX 1.0 — BUBT National Robotics Competition | Prize Pool: <strong>BDT 250,000+</strong>
+                🏆 <strong>{REGISTRATION_CLOSED ? 'REGISTRATION CLOSED:' : 'REGISTRATION OPEN:'}</strong> FastRoboX 1.0 — BUBT National Robotics Competition | {REGISTRATION_CLOSED ? 'Thank you to all registered teams!' : <>Prize Pool: <strong>BDT 250,000+</strong></>}
               </span>
               <span style={{ paddingRight: 40 }}>
                 ⚡ <strong>10 COMPETE SEGMENTS:</strong> Robo Soccer, Line Follower Robot, Techathon Hackathon, Project Showcase &amp; Poster Presentation etc.
@@ -506,7 +529,7 @@ export default function Home() {
               </span>
               {/* Duplicated for 100% seamless infinite running loop */}
               <span style={{ paddingRight: 40 }}>
-                🏆 <strong>REGISTRATION OPEN:</strong> FastRoboX 1.0 — BUBT National Robotics Competition | Prize Pool: <strong>BDT 250,000+</strong>
+                🏆 <strong>{REGISTRATION_CLOSED ? 'REGISTRATION CLOSED:' : 'REGISTRATION OPEN:'}</strong> FastRoboX 1.0 — BUBT National Robotics Competition | {REGISTRATION_CLOSED ? 'Thank you to all registered teams!' : <>Prize Pool: <strong>BDT 250,000+</strong></>}
               </span>
               <span style={{ paddingRight: 40 }}>
                 ⚡ <strong>10 COMPETE SEGMENTS:</strong> Robo Soccer, Line Follower Robot, Techathon Hackathon, Project Showcase &amp; Poster Presentation
@@ -635,21 +658,25 @@ export default function Home() {
               maxWidth: 440,
               margin: '0 auto 2.5rem',
               padding: '16px 24px',
-              background: 'rgba(220, 38, 38, 0.06)',
-              border: '1px solid rgba(220, 38, 38, 0.25)',
+              background: 'var(--bg-glass)',
+              border: '1px solid var(--border-color)',
               borderRadius: 20,
               textAlign: 'center',
             }}
           >
-            <div style={{ fontSize: '0.7rem', color: '#dc2626', textTransform: 'uppercase', letterSpacing: '0.12em', fontWeight: 700, marginBottom: 4 }}>
-              REGISTRATION DEADLINE
+            <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.12em', fontWeight: 700, marginBottom: 4 }}>
+              {REGISTRATION_CLOSED ? 'REGISTRATION ENDED ON' : 'REGISTRATION DEADLINE'}
             </div>
             <div style={{ fontSize: '1.15rem', fontWeight: 900, color: 'var(--text-primary)', marginBottom: 8 }}>
               {formatDate(deadline)}
             </div>
-            <span style={{ fontSize: '0.68rem', fontWeight: 800, padding: '4px 14px', borderRadius: 100, background: '#dc2626', color: '#ffffff', letterSpacing: '0.06em' }}>
-              REGISTRATION OPEN NOW
-            </span>
+            {REGISTRATION_CLOSED ? (
+              <span className="tag tag-red" style={{ fontWeight: 800 }}>REGISTRATION CLOSED</span>
+            ) : (
+              <span style={{ fontSize: '0.68rem', fontWeight: 800, padding: '4px 14px', borderRadius: 100, background: '#dc2626', color: '#ffffff', letterSpacing: '0.06em' }}>
+                REGISTRATION OPEN NOW
+              </span>
+            )}
           </motion.div>
 
           {/* Hero CTAs */}
@@ -659,9 +686,15 @@ export default function Home() {
             transition={{ duration: 0.5, delay: 0.6 }}
             style={{ display: 'flex', gap: 14, justifyContent: 'center', flexWrap: 'wrap' }}
           >
-            <Link to="/register" className="btn btn-primary btn-xl btn-pill">
-              <Zap size={18} /> REGISTER YOUR TEAM
-            </Link>
+            {REGISTRATION_CLOSED ? (
+              <Link to="/notice" className="btn btn-primary btn-xl btn-pill">
+                <Radio size={18} /> LATEST NOTICES
+              </Link>
+            ) : (
+              <Link to="/register" className="btn btn-primary btn-xl btn-pill">
+                <Zap size={18} /> REGISTER YOUR TEAM
+              </Link>
+            )}
             <Link to="/segments" className="btn btn-outline btn-xl btn-pill">
               EXPLORE SEGMENTS <ChevronRight size={16} />
             </Link>

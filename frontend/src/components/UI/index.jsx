@@ -212,7 +212,7 @@ export function EmptyState({ icon, title, message, action }) {
       {icon && (
         <div style={{
           width: 72, height: 72, borderRadius: '50%',
-          background: 'rgba(34, 197, 94, 0.08)',
+          background: 'rgba(var(--primary-rgb),0.08)',
           border: '1px solid var(--border-color)',
           display: 'flex', alignItems: 'center', justifyContent: 'center',
           color: 'var(--text-muted)', fontSize: '1.8rem',

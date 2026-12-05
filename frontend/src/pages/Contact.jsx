@@ -72,11 +72,11 @@ export default function Contact() {
           {/* Left — Info */}
           <div>
             {/* Organizer card */}
-            <div className="glass-card" style={{ padding: '1.5rem', marginBottom: '1.5rem', borderColor: 'rgba(34,197,94,0.2)' }}>
+            <div className="glass-card" style={{ padding: '1.5rem', marginBottom: '1.5rem', borderColor: 'rgba(var(--primary-rgb),0.2)' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: '1rem' }}>
                 <div style={{
                   width: 44, height: 44, borderRadius: 12,
-                  background: 'rgba(34,197,94,0.1)', border: '1px solid rgba(34,197,94,0.2)',
+                  background: 'rgba(var(--primary-rgb),0.1)', border: '1px solid rgba(var(--primary-rgb),0.2)',
                   display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--color-primary)',
                 }}>
                   <Building2 size={20} />
@@ -131,7 +131,7 @@ export default function Contact() {
             </div>
 
             {/* Event Quick Info */}
-            <div className="glass-card" style={{ padding: '1.25rem', background: 'rgba(34,197,94,0.04)' }}>
+            <div className="glass-card" style={{ padding: '1.25rem', background: 'rgba(var(--primary-rgb),0.04)' }}>
               <div style={{ fontSize: '0.72rem', color: 'var(--color-primary)', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: '0.75rem', fontWeight: 600 }}>
                 Event Info
               </div>
@@ -139,9 +139,9 @@ export default function Contact() {
                 ['Event', 'FASTROBOX 1.0'],
                 ['Date', '13–14 November 2026'],
                 ['Venue', 'BUBT Campus, Mirpur, Dhaka'],
-                ['Registration Deadline', '20 October 2026'],
+                ['Registration', 'Closed'],
               ].map(([k, v]) => (
-                <div key={k} style={{ display: 'flex', justifyContent: 'space-between', padding: '8px 0', borderBottom: '1px solid rgba(34,197,94,0.08)', fontSize: '0.85rem' }}>
+                <div key={k} style={{ display: 'flex', justifyContent: 'space-between', padding: '8px 0', borderBottom: '1px solid rgba(var(--primary-rgb),0.08)', fontSize: '0.85rem' }}>
                   <span style={{ color: 'var(--text-muted)', fontWeight: 500 }}>{k}</span>
                   <span style={{ color: 'var(--text-secondary)', fontWeight: 600, textAlign: 'right' }}>{v}</span>
                 </div>
@@ -159,7 +159,7 @@ export default function Contact() {
               >
                 <div style={{
                   width: 70, height: 70, borderRadius: '50%',
-                  background: 'rgba(34,197,94,0.12)', border: '2px solid var(--color-primary)',
+                  background: 'rgba(var(--primary-rgb),0.12)', border: '2px solid var(--color-primary)',
                   display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1.5rem',
                 }}>
                   <CheckCircle size={34} style={{ color: 'var(--color-primary)' }} />

@@ -14,7 +14,6 @@ const quickLinks = [
   { label: 'Sponsors', to: '/sponsors' },
   { label: 'FAQ', to: '/faq' },
   { label: 'Contact', to: '/contact' },
-  { label: 'Register', to: '/register' },
 ];
 
 const competitions = [
@@ -131,7 +130,7 @@ export default function Footer() {
                     onMouseEnter={e => {
                       e.currentTarget.style.borderColor = 'var(--color-primary)';
                       e.currentTarget.style.color = 'var(--color-primary)';
-                      e.currentTarget.style.boxShadow = '0 0 10px rgba(34,197,94,0.2)';
+                      e.currentTarget.style.boxShadow = '0 0 10px rgba(220,38,38,0.25)';
                     }}
                     onMouseLeave={e => {
                       e.currentTarget.style.borderColor = 'var(--border-color)';
